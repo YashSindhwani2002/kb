@@ -1,0 +1,30 @@
+{
+  "state": "NEW_YORK",
+  "code": "NY",
+  "aliases": ["NY","NEW YORK","NYS"],
+  "license_pattern": "^\\d{9}$",
+  "aamva_keys": ["DAQ","DCS","DAC","DAD","DBB","DBA","DBD","DBC","DAU","DAY","DAG","DAI","DAJ","DAK","DCF","DCG","DAZ","DCK"],
+  "fields": {
+    "DL_NUMBER": {"barcode_keys":["DAQ"], "required":true, "regex":"^\\d{9}$"},
+    "FULL_NAME": {"barcode_keys":["DAA","DCT"]},
+    "LAST_NAME": {"barcode_keys":["DCS"]},
+    "FIRST_NAME": {"barcode_keys":["DAC"]},
+    "MIDDLE_NAME": {"barcode_keys":["DAD"]},
+    "DOB": {"barcode_keys":["DBB"], "format":"YYYYMMDD"},
+    "ISSUE_DATE": {"barcode_keys":["DBD"], "format":"YYYYMMDD"},
+    "EXPIRY_DATE": {"barcode_keys":["DBA"], "format":"YYYYMMDD"},
+    "SEX": {"barcode_keys":["DBC"], "enum":{"1":"MALE","2":"FEMALE","9":"UNSPECIFIED"}},
+    "HEIGHT": {"barcode_keys":["DAU"]},
+    "EYE_COLOR": {"barcode_keys":["DAY"]},
+    "STREET": {"barcode_keys":["DAG"]},
+    "CITY": {"barcode_keys":["DAI"]},
+    "STATE": {"barcode_keys":["DAJ"]},
+    "POSTAL_CODE": {"barcode_keys":["DAK"]}
+  },
+  "ocr_patterns": {
+    "DL_NUMBER": "\\b\\d{9}\\b",
+    "DOB": "(\\d{2}\\/\\d{2}\\/\\d{4})"
+  },
+  "postprocessors": ["format_dob_YYYYMMDD_to_ISO","map_sex_code","normalize_height_inches_text"],
+  "notes": "NY often stores full name in DAA/DCT and DL number as 9 digits."
+}

@@ -1,0 +1,33 @@
+{
+  "state": "CALIFORNIA",
+  "code": "CA",
+  "aliases": ["CA","CALIFORNIA","CAL"],
+  "license_pattern": "^[A-Z]\\d{7}$",
+  "aamva_keys": ["DAQ","DCS","DAC","DAD","DBB","DBA","DBD","DBC","DAU","DAY","DAG","DAI","DAJ","DAK","DCF","DCG","DAZ","DCK","DDB"],
+  "fields": {
+    "DL_NUMBER": {"barcode_keys":["DAQ"], "required":true, "regex":"^[A-Z]\\d{7}$"},
+    "LAST_NAME": {"barcode_keys":["DCS"]},
+    "FIRST_NAME": {"barcode_keys":["DAC"]},
+    "MIDDLE_NAME": {"barcode_keys":["DAD"]},
+    "FULL_NAME": {"barcode_keys":["DCT","DAA"]},
+    "DOB": {"barcode_keys":["DBB"], "format":"MMddyyyy"},
+    "ISSUE_DATE": {"barcode_keys":["DBD"], "format":"MMddyyyy"},
+    "EXPIRY_DATE": {"barcode_keys":["DBA"], "format":"MMddyyyy"},
+    "SEX": {"barcode_keys":["DBC"], "enum":{"1":"MALE","2":"FEMALE","9":"UNSPECIFIED"}},
+    "HEIGHT": {"barcode_keys":["DAU"]},
+    "EYE_COLOR": {"barcode_keys":["DAY"]},
+    "STREET": {"barcode_keys":["DAG"]},
+    "CITY": {"barcode_keys":["DAI"]},
+    "STATE": {"barcode_keys":["DAJ"]},
+    "POSTAL_CODE": {"barcode_keys":["DAK"]},
+    "DOC_DISCRIMINATOR": {"barcode_keys":["DCF"]},
+    "COUNTRY": {"barcode_keys":["DCG"]}
+  },
+  "ocr_patterns": {
+    "DL_NUMBER": "\\b[A-Z]\\d{7}\\b",
+    "DOB": "(\\d{2}\\/\\d{2}\\/\\d{4})",
+    "EXPIRY": "EXP|EXPIRES[:\\s]*([0-9]{2}\\/[0-9]{2}\\/[0-9]{4})"
+  },
+  "postprocessors": ["format_dob_MMddyyyy_to_ISO","map_sex_code","normalize_height_inches_text"],
+  "notes": "CA DL typically Letter + 7 digits; DOB and dates in MMddyyyy in barcode payload."
+}
